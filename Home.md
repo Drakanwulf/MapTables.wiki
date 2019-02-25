@@ -3,9 +3,9 @@ LibMaps is a standalone, library add-on that is used to dynamically create and/o
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
-LibMaps uses game API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates to the information contained within hardcoded Maps reference tables. LibMaps reloads or updates its Maps tables information every time the game adds new maps, deletes old maps and/or changes its APIVersion. LibMaps uses relatively simple .lua modules to build the tables needed to support its API functions; this design allows the Libmaps support team to add additional tables and API functions as the game provides their information or as developers request the information.
+LibMaps uses API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates required by hardcoded Maps reference tables. LibMaps reloads or updates its Maps tables information every time the game adds new maps, deletes old maps and/or changes its APIVersion number. LibMaps uses relatively simple .lua modules to build the tables needed to support its API functions; this design allows the Libmaps support team to add additional tables and API functions as the game provides their information or as developers request the information.
 
-"Standalone" means that LibMaps should not be embedded. Please load only one instance of LibMaps from the "/Addons" directory and use the "##DependsOn:" directive to instruct the game to verify that a LibMaps exists before it loads your add-on.
+"Standalone" means that LibMaps should not be embedded. Please load only one instance of LibMaps from the "/Addons" directory and use a "##DependsOn: LibMaps" directive in your add-on's manifest file to instruct the game to verify that a LibMaps exists and is running before the game loads your add-on.
 
 Do NOT embed a LibMaps folder within your add-on!
 ## What It Does
