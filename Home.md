@@ -3,16 +3,19 @@ LibMaps is a standalone, library add-on that is used to dynamically create and/o
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
-LibMaps uses API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates required by hardcoded Maps reference tables. LibMaps reloads or updates its Maps tables information every time the game adds new maps, deletes old maps and/or changes its APIVersion number. LibMaps uses relatively simple .lua modules to build the tables needed to support its API functions; this design allows the Libmaps support team to add additional tables and API functions as the game provides their information or as developers request the information.
+LibMaps uses API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates required by hardcoded Maps reference tables. LibMaps reloads or updates its Maps tables information every time the game adds new maps, deletes old maps and/or changes its APIVersion number.
 
-"Standalone" means that LibMaps should not be embedded. Please load only one instance of LibMaps from the "/Addons" directory and use a "##DependsOn: LibMaps" directive in your add-on's manifest file to instruct the game to verify that a LibMaps exists and is running before the game loads your add-on.
+LibMaps uses relatively simple .lua modules to build the tables needed to support its API functions. This design approach allows the Libmaps support team and other developers to add additional tables and API functions as the game provides their information or as developers need the information.
+
+"Standalone" means that LibMaps should not be embedded. Please load only one instance of LibMaps from the "/Addons" directory and use a "##DependsOn: LibMaps" directive in the manifest file for your add-on to instruct the game to verify that a LibMaps exists and is running before the game loads your add-on.
 
 Do NOT embed a LibMaps folder within your add-on!
 ## What It Does
-LibMaps uses game API functions to automatically create and maintain Maps information tables for each and every Map in the game. 
+LibMaps uses game API functions to automatically create and maintain Maps information tables for each and every Map in the game. LibMaps uses the LibGPS2 global positioning add-on to determine what the top left x,y location coordinates should be for each and every map where the top left corner of every map starts at a theoretical 0,0 and the bottom right corner ends at a theoretical 1,1. LibGPS2 corrects the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine the actual x, y points.
 * It creates new or updates existing Maps table entries by iterating through every Map index (e.g. 1 (Tamriel) through the current maximum number of Maps in the game by using the return value from the GetNumMaps() API Function.
 * It creates new or updates existing LibMaps API tables for each Map index that the game returns table information for that the LibMaps API calls can use.
-* It creates cross-reference tables between Map Indexes and Map Identifiers, between Map Identifiers and Zone Identifiers, and it provides global location coordinates for the topleft corner of every Map by using API calls to the newer LibGPS2 library add-on.
+* It creates cross-reference tables between Map Indexes and Map Names, Map Names and Map Indexes, Map Indexes and Zone Identifiers, and it provides global location coordinates for the top left corner of every Map.
+* It creates Map Index to Map Identifier and Map Identifier to Map Index cross-reference tables that the game does not provide currently. My guess is that these cross-references do not exist because of the inconsistencies between Map Indexes and Map Identifiers; there are no corresponding Map Identifiers for the "Tamriel" and "The Aurbis" map names.
  
 LibMaps uses three criteria to determine when to create its Maps tables or when to update an existing set of tables.
 1. If a saved variables file (.../SavedVariables/LibMaps.lua) exists that contains LibMaps table information for one of the NA, EU, or PTS megaservers, then the tables in that saved variables file will be used unless...
@@ -21,10 +24,10 @@ LibMaps uses three criteria to determine when to create its Maps tables or when 
 
 So, Maps tables are updated only when a saved variables file exists and its GetAPIVersion() and GetNumMaps() values equal the values returned by the current game API functions. Missing tables and/or table entries are created from the latest game values.
 ## History:
-LibMaps has no ancestors. It is the result of our examining hardcoded table data, and the cooperation and assistance we have received from the add-on authors who support the game. We would like to take this opportunity to thank them.
+LibMaps has no ancestors. It is the result of our examining hardcoded table data, and the cooperation and assistance we received from the add-on authors who support the game. We would like to take this opportunity to thank them.
 ## API Functions:
 ### Definitions:
-* Zero := Or "0" is an invalid mapIndex. Zeroes exist in some tables as a replacement for nil values for those Maps (e.g. Tamriel, The Aurbis) for which data does not exist for that mapIndex. Zeroes also exist in some Maps coordinate data (e.g. Tamriel, The Aurbis) for which global x,y points do not exist or would default to 0,0 if they did.
+* "nil" or "0" (zero) := are invalid values in the tables.mapIndex. Zeroes exist in some tables as a replacement for nil values for those Maps (e.g. Tamriel, The Aurbis) for which data does not exist for that mapIndex. Zeroes also exist in some Maps coordinate data (e.g. Tamriel, The Aurbis) for which global x,y points do not exist or would default to 0,0 if they did.
 * MAJOR := Contains the "addonName" of this add-on enclosed in quotation marks.
 * MINOR := Contains the AddOnVersion number for this add-on. 
 _Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file._
