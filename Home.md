@@ -15,7 +15,7 @@ LibMaps uses game API functions to automatically create and maintain Maps inform
 * It creates new or updates existing Maps table entries by iterating through every Map index (e.g. 1 (Tamriel) through the current maximum number of Maps in the game by using the return value from the GetNumMaps() API Function.
 * It creates new or updates existing LibMaps API tables for each Map index that the game returns table information for that the LibMaps API calls can use.
 * It creates cross-reference tables between Map Indexes and Map Names, Map Names and Map Indexes, Map Indexes and Zone Identifiers, and it provides global location coordinates for the top left corner of every Map.
-* It creates Map Index to Map Identifier and Map Identifier to Map Index cross-reference tables that the game does not provide currently. My guess is that these cross-references do not exist because of the inconsistencies between Map Indexes and Map Identifiers; there are no corresponding Map Identifiers for the "Tamriel" and "The Aurbis" map names.
+* It creates Map Index to Map Identifier and Map Identifier to Map Index cross-reference tables that the game does not provide currently. My guess is that these cross-references do not exist because of the inconsistencies between Map Indexes and Map Identifiers; although Map Indexes exist, there are no corresponding Map Identifiers for the "Tamriel" and "The Aurbis" map names.
  
 LibMaps uses three criteria to determine when to create its Maps tables or when to update an existing set of tables.
 1. If a saved variables file (.../SavedVariables/LibMaps.lua) exists that contains LibMaps table information for one of the NA, EU, or PTS megaservers, then the tables in that saved variables file will be used unless...
