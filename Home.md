@@ -31,26 +31,33 @@ LibMaps has no ancestors. It is the result of our examining hardcoded table data
 * MINOR := Contains the AddOnVersion number for this add-on. 
 _Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file._
 ### LibMaps:GetContentType( mapIndex: number )
-Get the content type of this map
+Get the content type index for this map.
 #### Input:
 mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
 #### Returns:
-nil = no Map for this mapIndex or no valid content type for this Map.
-contentType = a numeric value representing an index into an ESO constants table .
+nil = no Map for this mapIndex or no valid content type index for this Map.
+contentType = a numeric value representing an index into an ESO constants table of content types.
 ### LibMaps:GetMapType( mapIndex: number )
-Get the map type of this map
+Get the map type index for this map.
 #### Input:
 mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
 #### Returns:
-nil := no Map for this index or no valid map type for this index.
-mapType := a numeric value representing an index into an ESO constants table .
-### LibMaps:GetMapIndex( mapName: string )
-Get the Map Index for this Map Name
+nil := no Map for this index or no valid map type index for this Map.
+mapType := a numeric value representing an index into an ESO constants table of map types.
+### LibMaps:GetMapIndexByMapId( mapId: number )
+Get the Map Index for this Map Identifier. _Note: All Map Identifiers have Map Indexes but not all Map Indexes have Map Identifiers._
+#### Input:
+mapId := a numeric value between 1 and n where n is the value returned from the GetCurrentMapId() API function.
+#### Returns:
+nil := no MapIndex for this mapId.
+mapIndex = a valid index into the game Maps table. You can use this value for other game API functions.
+### LibMaps:GetMapIndexByName( mapName: string )
+Get the Map Index for this Map Name.
 #### Input:
 mapName: a string value containing the Map Name for which you want a mapIndex.
 #### Returns:
 nil = no Map for this mapName.
-mapIndex = n indexByName[mapName] or nil
+mapIndex = a valid index into the game Maps table. You can use this value for other game API functions.
 ### LibMaps:GetMapName( mapIndex: number )
 Get the Map Name for this Map Index.
 #### Input:
