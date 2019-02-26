@@ -3,7 +3,7 @@ LibMaps is a standalone, library add-on that is used to dynamically create and/o
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
-LibMaps uses API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates required by hardcoded Maps reference tables. LibMaps reloads or updates its Maps tables information every time the game adds new maps, deletes old maps and/or changes its APIVersion number.
+LibMaps uses API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates required by hard coded Maps reference tables. LibMaps creates its Maps tables information every time the game adds new maps, deletes old maps and/or changes its APIVersion number; otherwise, every time the game loads it, LibMaps retrieves, scans, and updates the Maps tables in its saved variables file.
 
 LibMaps uses relatively simple .lua modules to build the tables needed to support its API functions. This design approach allows the Libmaps support team and other developers to add additional tables and API functions as the game provides their information or as developers need the information.
 
@@ -27,33 +27,54 @@ So, Maps tables are updated only when a saved variables file exists and its GetA
 LibMaps has no ancestors. It is the result of our examining hardcoded table data, and the cooperation and assistance we received from the add-on authors who support the game. We would like to take this opportunity to thank them.
 ## API Functions:
 ### Definitions:
-* "nil" or "0" (zero) := are invalid values in the tables.mapIndex. Zeroes exist in some tables as a replacement for nil values for those Maps (e.g. Tamriel, The Aurbis) for which data does not exist for that mapIndex. Zeroes also exist in some Maps coordinate data (e.g. Tamriel, The Aurbis) for which global x,y points do not exist or would default to 0,0 if they did.
 * MAJOR := Contains the "addonName" of this add-on enclosed in quotation marks.
 * MINOR := Contains the AddOnVersion number for this add-on. 
 _Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file._
 ### LibMaps:GetContentType( mapIndex: number )
 Get the content type of this map
-return infoByIndex[mapIndex].content or nil
+#### Input:
+mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
+#### Returns:
+nil = no Map for this mapIndex or no valid content type for this Map.
+contentType = a numeric value representing an index into an ESO constants table .
 ### LibMaps:GetMapType( mapIndex: number )
 Get the map type of this map
-	return infoByIndex[mapIndex].mapType or nil
-### LibMaps:GetMapIndex( mapName: string )
-Get the index of this Map
-	return indexByName[mapName] or nil
-### LibMaps:GetMapName( mapIndex: number )
-Get the name of this Map
-	return nameByIndex[mapIndex] or nil
-### LibMaps:GetMapTopLeft( mapIndex: number )
-Get the global x,y coordinates for the top left corner of this Map
-	return coordsByIndex[mapIndex][1] or nil, coordsByIndex[mapIndex][2] or nil
-### LibMaps:GetMapZoneId( mapIndex: number )
-Get the equivalent Zone Identifier for this Map
 #### Input:
+mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
 #### Returns:
+nil := no Map for this index or no valid map type for this index.
+mapType := a numeric value representing an index into an ESO constants table .
+### LibMaps:GetMapIndex( mapName: string )
+Get the Map Index for this Map Name
+#### Input:
+mapName: a string value containing the Map Name for which you want a mapIndex.
+#### Returns:
+nil = no Map for this mapName.
+mapIndex = n indexByName[mapName] or nil
+### LibMaps:GetMapName( mapIndex: number )
+Get the Map Name for this Map Index.
+#### Input:
+mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
+#### Returns:
+nil = no Map for this index or no valid map content type for this index.
+return nameByIndex[mapIndex] or nil
+### LibMaps:GetMapTopLeft( mapIndex: number )
+Get the global x,y coordinates for the top left corner of this Map.
+#### Input:
+mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
+#### Returns:
+nil = no Map for this index or no valid map content type for this index.
+return coordsByIndex[mapIndex][1] or nil, coordsByIndex[mapIndex][2] or nil
+### LibMaps:GetMapZoneId( mapIndex: number )
+Get the equivalent Zone Identifier for this Map Index.
+#### Input:
+mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
+#### Returns:
+nil = no Map for this index or no valid map content type for this index.
 return mapToZoneByIndex[mapIndex] or nil
 ## Dependencies:
-LibMaps relies on the AddonStub add-on to return a control entry or to create a control entry on its behalf.  Because 
-LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute. 
+* The AddonStub add-on to return a control entry or to create a control entry on its behalf.  Because LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute.
+* The LibGPS2 add-on to generate and return global x, y location coordinates for the Maps in its tables. The LibGPS2 add-on determines where the top left x,y location coordinates should be for each and every map by starting at a theoretical 0,0 and by ending at a theoretical 1,1 (the bottom right corner). LibGPS2 corrects the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine where the actual x, y points should be on each Map (or something like that).
 ## Examples
 This code snippet illustrates the interactions between AddonStub, LibMaps and the resultant LibMaps error messages.
 ```
@@ -73,4 +94,7 @@ end
 
 addon, version = AddonStub:New( MAJOR, MINOR )
 assert( addon, "LibMaps: AddonStub failed to create a control entry!" )
-``` 
+--[[--------------------------------------------------------------------------------------------------------------------------------
+... And LibMaps initialization continues on from here...
+----------------------------------------------------------------------------------------------------------------------------------]]
+```
