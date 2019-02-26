@@ -3,7 +3,7 @@ LibMaps is a standalone, library add-on that is used to dynamically create and/o
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
-LibMaps uses API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates required by hard coded Maps reference tables. LibMaps creates its Maps tables information every time the game adds new maps, deletes old maps and/or changes its APIVersion number; otherwise, every time the game loads it, LibMaps retrieves, scans, and updates the Maps tables in its saved variables file.
+LibMaps uses API functions to automatically create and maintain sets of Maps information tables to eliminate the rather tedious and time-consuming manual updates required by hard coded Maps reference tables. LibMaps creates its Maps tables every time the game adds new maps, deletes old maps and/or changes its APIVersion number; otherwise, every time the game loads it, LibMaps scans and updates the Maps tables retrieved from its saved variables file.
 
 LibMaps uses relatively simple .lua modules to build the tables needed to support its API functions. This design approach allows the Libmaps support team and other developers to add additional tables and API functions as the game provides their information or as developers need the information.
 
@@ -37,20 +37,20 @@ mapIndex: a value between 1 and n where n is the value returned from the GetNumM
 #### Returns:
 nil = no Map for this mapIndex or no valid content type index for this Map.
 contentType = a numeric value representing an index into an ESO constants table of content types.
-### LibMaps:GetMapType( mapIndex: number )
-Get the map type index for this map.
+### LibMaps:GetMapIdByMapIndex( mapIndex: number )
+Get the Map Identifier for this Map Index. _Note: All Map Identifiers have Map Indexes but not all Map Indexes have Map Identifiers. The "Tamriel" and "The Aurbis" maps are notorious for not being like the other maps._
 #### Input:
-mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
+mapId := a numeric value between 1 and n where n is the value returned from the GetCurrentMapId() API function.
 #### Returns:
-nil := no Map for this index or no valid map type index for this Map.
-mapType := a numeric value representing an index into an ESO constants table of map types.
+nil := no Map Index for this mapId.
+mapIndex = a valid index into the game Maps tables. You can use this value for other game API functions.
 ### LibMaps:GetMapIndexByMapId( mapId: number )
 Get the Map Index for this Map Identifier. _Note: All Map Identifiers have Map Indexes but not all Map Indexes have Map Identifiers._
 #### Input:
 mapId := a numeric value between 1 and n where n is the value returned from the GetCurrentMapId() API function.
 #### Returns:
-nil := no MapIndex for this mapId.
-mapIndex = a valid index into the game Maps table. You can use this value for other game API functions.
+nil := no Map Index for this mapId.
+mapIndex = a valid index into the game Maps tables. You can use this value for other game API functions.
 ### LibMaps:GetMapIndexByName( mapName: string )
 Get the Map Index for this Map Name.
 #### Input:
@@ -58,7 +58,7 @@ mapName: a string value containing the Map Name for which you want a mapIndex.
 #### Returns:
 nil = no Map for this mapName.
 mapIndex = a valid index into the game Maps table. You can use this value for other game API functions.
-### LibMaps:GetMapName( mapIndex: number )
+### LibMaps:GetMapNamebyIndex( mapIndex: number )
 Get the Map Name for this Map Index.
 #### Input:
 mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
@@ -72,6 +72,13 @@ mapIndex: a value between 1 and n where n is the value returned from the GetNumM
 #### Returns:
 nil = no Map for this index or no valid map content type for this index.
 return coordsByIndex[mapIndex][1] or nil, coordsByIndex[mapIndex][2] or nil
+### LibMaps:GetMapType( mapIndex: number )
+Get the map type index for this map.
+#### Input:
+mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
+#### Returns:
+nil := no Map for this index or no valid map type index for this Map.
+mapType := a numeric value representing an index into an ESO constants table of map types.
 ### LibMaps:GetMapZoneId( mapIndex: number )
 Get the equivalent Zone Identifier for this Map Index.
 #### Input:
