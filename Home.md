@@ -24,71 +24,58 @@ LibMaps uses three criteria to determine when to create its Maps tables or when 
 
 So, Maps tables are updated only when a saved variables file exists and its GetAPIVersion() and GetNumMaps() values equal the values returned by the current game API functions. Missing tables and/or table entries are created from the latest game values.
 ## History:
-LibMaps has no ancestors. It is the result of our examining hardcoded table data, and the cooperation and assistance we received from the add-on authors who support the game. We would like to take this opportunity to thank them.
+LibMaps has no ancestors. It is the result of our examining hard coded table data and the cooperation and assistance we received from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their efforts to assist us.
 ## API Functions:
+Be aware that because the game handles the "Tamriel" and "The Aurbis" maps differently than it does other maps, it is possible for the LibMaps API functions to return nil or zero (0) values because the Map values do not exist or they default to zero (invalid) values; however, please remember that 0,0 are valid default values for the x,y location coordinates of the top left corner of any Map. For those reasons, I believe you will find that almost every Maps cross-reference table is missing entries for indexes (1) and (24) which are the Maps indexes for the "Tamriel" and "The Aurbis" maps. You will, however, find these indexes in the Map Indexes, Map Information, and Map Names tables because these tables do not cross-reference to anything else.
 ### Definitions:
-* MAJOR := Contains the "addonName" of this add-on enclosed in quotation marks.
+* MAJOR := Contains "LibMaps", the addonName of this add-on enclosed in quotation marks.
 * MINOR := Contains the AddOnVersion number for this add-on. 
 _Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file._
-### LibMaps:GetContentType( mapIndex: number )
-Get the content type index for this map.
+### LibMaps:GetMapIdbyIndex( mapIndex: number )
+#### Description:
+Get the Map Identifier cross-reference for this Map Index.
 #### Input:
-mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
 #### Returns:
-nil = no Map for this mapIndex or no valid content type index for this Map.
-contentType = a numeric value representing an index into an ESO constants table of content types.
-### LibMaps:GetMapIdByMapIndex( mapIndex: number )
-Get the Map Identifier for this Map Index. _Note: All Map Identifiers have Map Indexes but not all Map Indexes have Map Identifiers. The "Tamriel" and "The Aurbis" maps are notorious for not being like the other maps._
+return idByIndex[mapIndex] or nil
+### LibMaps:GetMapIndex( mapName: string )
+#### Description:
+Get the index of this Map
 #### Input:
-mapId := a numeric value between 1 and n where n is the value returned from the GetCurrentMapId() API function.
 #### Returns:
-nil := no Map Index for this mapId.
-mapIndex = a valid index into the game Maps tables. You can use this value for other game API functions.
-### LibMaps:GetMapIndexByMapId( mapId: number )
-Get the Map Index for this Map Identifier. _Note: All Map Identifiers have Map Indexes but not all Map Indexes have Map Identifiers._
+return indexByName[mapName] or nil
+### LibMaps:GetMapIndexbyId( mapId: number )
+#### Description:
+Get the Map Index cross-reference for this Map Identifier
 #### Input:
-mapId := a numeric value between 1 and n where n is the value returned from the GetCurrentMapId() API function.
 #### Returns:
-nil := no Map Index for this mapId.
-mapIndex = a valid index into the game Maps tables. You can use this value for other game API functions.
-### LibMaps:GetMapIndexByName( mapName: string )
-Get the Map Index for this Map Name.
+return indexById[mapId] or nil
+### LibMaps:GetMapInfo( mapIndex: number )
+#### Description:
+Get the map and content types for this map
 #### Input:
-mapName: a string value containing the Map Name for which you want a mapIndex.
 #### Returns:
-nil = no Map for this mapName.
-mapIndex = a valid index into the game Maps table. You can use this value for other game API functions.
-### LibMaps:GetMapNamebyIndex( mapIndex: number )
-Get the Map Name for this Map Index.
+return infoByIndex[mapIndex].mapType or nil, infoByIndex[mapIndex].content or nil
+### LibMaps:GetMapName( mapIndex: number )
+#### Description:
+Get the name of this Map
 #### Input:
-mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
 #### Returns:
-nil = no Map for this index or no valid map content type for this index.
 return nameByIndex[mapIndex] or nil
 ### LibMaps:GetMapTopLeft( mapIndex: number )
-Get the global x,y coordinates for the top left corner of this Map.
+#### Description:
+Get the global x,y coordinates for the top left corner of this Map
 #### Input:
-mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
 #### Returns:
-nil = no Map for this index or no valid map content type for this index.
 return coordsByIndex[mapIndex][1] or nil, coordsByIndex[mapIndex][2] or nil
-### LibMaps:GetMapType( mapIndex: number )
-Get the map type index for this map.
-#### Input:
-mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
-#### Returns:
-nil := no Map for this index or no valid map type index for this Map.
-mapType := a numeric value representing an index into an ESO constants table of map types.
 ### LibMaps:GetMapZoneId( mapIndex: number )
-Get the equivalent Zone Identifier for this Map Index.
+#### Description:
+Get the Zone Identifier cross-reference for this Map
 #### Input:
-mapIndex: a value between 1 and n where n is the value returned from the GetNumMaps() API function.
 #### Returns:
-nil = no Map for this index or no valid map content type for this index.
-return mapToZoneByIndex[mapIndex] or nil
+return zoneIdByIndex[mapIndex] or nil
 ## Dependencies:
 * The AddonStub add-on to return a control entry or to create a control entry on its behalf.  Because LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute.
-* The LibGPS2 add-on to generate and return global x, y location coordinates for the Maps in its tables. The LibGPS2 add-on determines where the top left x,y location coordinates should be for each and every map by starting at a theoretical 0,0 and by ending at a theoretical 1,1 (the bottom right corner). LibGPS2 corrects the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine where the actual x, y points should be on each Map (or something like that).
+* The LibGPS2 add-on to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the Tamriel map. LibGPS2 determines what the top left x,y location coordinates should be by starting at a theoretical 0,0 and by ending at a theoretical 1,1 (the bottom right corner). LibGPS2 corrects the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine where the actual x, y points should be (or something like that).
 ## Examples
 This code snippet illustrates the interactions between AddonStub, LibMaps and the resultant LibMaps error messages.
 ```
