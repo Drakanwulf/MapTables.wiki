@@ -35,43 +35,64 @@ _Note: This number must exist in the add-on code and it must be the same as the 
 #### Description:
 Get the Map Identifier cross-reference for this Map Index.
 #### Input:
+mapIndex := A positive integer whose value ranges from 1 through the value returned by the GetNumMaps() API function.
 #### Returns:
-return idByIndex[mapIndex] or nil
+nil := There is no Map Identifier for the mapIndex you used. Check the value for 0,1,24, or > GetNumMaps() API function.
+
+mapId = The Map Identifier for the Map Index.
 ### LibMaps:GetMapIndex( mapName: string )
 #### Description:
 Get the index of this Map
 #### Input:
+mapName := A string enclosed within quotation marks (") containing the name of the Map whose mapIndex you want to retrieve.
 #### Returns:
-return indexByName[mapName] or nil
+nil := There is no Map Index for the mapName you used. Check the string for spelling, single quotes, and case.
+
+mapIndex := The Map Index of the Map.
 ### LibMaps:GetMapIndexbyId( mapId: number )
 #### Description:
 Get the Map Index cross-reference for this Map Identifier
 #### Input:
+mapId := A positive integer whose value ranges from 1 through a value approximating that returned by the GetNumMaps() API function. There is no GetNumMapIds() API function documented within the game at present.
 #### Returns:
-return indexById[mapId] or nil
+nil := There is no Map Index for the mapId you used. Check the value for 0 or > GetNumMaps() API function.
+
+mapIndex := The Map Index for the Map Identifier.
 ### LibMaps:GetMapInfo( mapIndex: number )
 #### Description:
 Get the map and content types for this map
 #### Input:
+mapIndex := A positive integer whose value ranges from 1 through the value returned by the GetNumMaps() API function.
 #### Returns:
-return infoByIndex[mapIndex].mapType or nil, infoByIndex[mapIndex].content or nil
+nil := There is no Map content for the mapIndex you used. Check the value for 0 or > GetNumMaps() API function.
+
+mapType, contentType := Indices into game CONSTANTS tables defining the what kind of map this is and what kind of data this map contains (See the "ESOUIDocumentation.txt" file for the current APIVersion for more information).
 ### LibMaps:GetMapName( mapIndex: number )
 #### Description:
 Get the name of this Map
 #### Input:
+mapIndex := A positive integer whose value ranges from 1 through the value returned by the GetNumMaps() API function.
 #### Returns:
-return nameByIndex[mapIndex] or nil
+nil := There is no mapName for the mapIndex you used. Check the value for 0 or > GetNumMaps() API function.
+
+mapName := The name of the Map.
 ### LibMaps:GetMapTopLeft( mapIndex: number )
 #### Description:
 Get the global x,y coordinates for the top left corner of this Map
 #### Input:
+mapIndex := A positive integer whose value ranges from 1 through the value returned by the GetNumMaps() API function.
 #### Returns:
-return coordsByIndex[mapIndex][1] or nil, coordsByIndex[mapIndex][2] or nil
+nil := There are no location coordinates for the mapIndex you used. Check the value for 0,1,24, or > GetNumMaps() API function.
+
+x, y := the location point values for this map. _Note that 0,0 return values indicate that you probably have found one of the "Tamriel" or "The Aurbis" type of maps._
 ### LibMaps:GetMapZoneId( mapIndex: number )
 #### Description:
 Get the Zone Identifier cross-reference for this Map
 #### Input:
+mapIndex := A positive integer whose value ranges from 1 through the value returned by the GetNumMaps() API function.
 #### Returns:
+nil := There is no Map Identifier for the mapIndex you used. Check the value for 0,1,24, or > GetNumMaps() API function.
+
 return zoneIdByIndex[mapIndex] or nil
 ## Dependencies:
 * The AddonStub add-on to return a control entry or to create a control entry on its behalf.  Because LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute.
