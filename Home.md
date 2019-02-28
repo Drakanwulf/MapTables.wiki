@@ -11,7 +11,7 @@ LibMaps uses relatively simple .lua modules to build the tables needed to suppor
 
 Do NOT embed a LibMaps folder within your add-on!
 ## What It Does
-LibMaps uses game API functions to automatically create and maintain Maps information tables for each and every Map in the game. LibMaps uses the LibGPS2 global positioning add-on to determine what the top left x,y location coordinates should be for each and every map where the top left corner of every map starts at a theoretical 0,0 and the bottom right corner ends at a theoretical 1,1. LibGPS2 corrects the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine the actual x, y points.
+LibMaps uses game API functions to automatically create and maintain Maps information tables for each and every Map in the game. LibMaps uses the LibGPS2 global positioning add-on to determine what the global x,y location coordinates for the top left corner should be for each and every map.
 * It creates new or updates existing Maps table entries by iterating through every Map index (e.g. 1 (Tamriel) through the current maximum number of Maps in the game by using the return value from the GetNumMaps() API Function.
 * It creates new or updates existing LibMaps API tables for each Map index that the game returns table information for that the LibMaps API calls can use.
 * It creates cross-reference tables between Map Indexes and Map Names, Map Names and Map Indexes, Map Indexes and Zone Identifiers, and it provides global location coordinates for the top left corner of every Map.
