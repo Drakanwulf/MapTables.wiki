@@ -55,7 +55,7 @@ Get the Map Index cross-reference for this Map Identifier
 #### Input:
 mapId := A positive integer whose value ranges from 1 through a value approximating that returned by the GetNumMaps() API function. There is no GetNumMapIds() API function documented within the game at present.
 #### Returns:
-nil := There is no Map Index for the mapId you used. Check the value for 0 or > GetNumMaps() API function.
+nil := There is no Map Index for the mapId you used. Check the value for 0,1,24 or > GetNumMaps() API function.
 
 mapIndex := The Map Index for the Map Identifier.
 ### LibMaps:GetMapInfo( mapIndex: number )
@@ -82,23 +82,23 @@ Get the global x,y coordinates for the top left corner of this Map
 #### Input:
 mapIndex := A positive integer whose value ranges from 1 through the value returned by the GetNumMaps() API function.
 #### Returns:
-nil := There are no location coordinates for the mapIndex you used. Check the value for 0,1,24, or > GetNumMaps() API function.
+nil := There are no location coordinates for the mapIndex you used. Check the value for 0 or > GetNumMaps() API function.
 
-x, y := the location point values for this map. _Note that 0,0 return values indicate that you probably have found one of the "Tamriel" or "The Aurbis" type of maps._
+x, y := the location point values for this map. _Note that 0,0 return values indicate you probably have found a "Tamriel" or "The Aurbis" type of map._
 ### LibMaps:GetMapZoneId( mapIndex: number )
 #### Description:
 Get the Zone Identifier cross-reference for this Map
 #### Input:
 mapIndex := A positive integer whose value ranges from 1 through the value returned by the GetNumMaps() API function.
 #### Returns:
-nil := There is no Map Identifier for the mapIndex you used. Check the value for 0,1,24, or > GetNumMaps() API function.
+nil := There is no Zone Identifier for the mapIndex you used. Check the value for 0,1,24, or > GetNumMaps() API function.
 
-return zoneIdByIndex[mapIndex] or nil
+zoneId := The corresponding Zone Identifier for the Map.
 ## Dependencies:
-* The AddonStub add-on to return a control entry or to create a control entry on its behalf.  Because LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute.
-* The LibGPS2 add-on to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the Tamriel map. LibGPS2 determines what the top left x,y location coordinates should be by starting at a theoretical 0,0 and by ending at a theoretical 1,1 (the bottom right corner). LibGPS2 corrects the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine where the actual x, y points should be (or something like that).
+* On the AddonStub add-on to return a control entry or to create a control entry on LibMaps' behalf.  Because LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute.
+* On the LibGPS2 add-on to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the Tamriel map. LibGPS2 determines what the top left x,y location coordinates should be by starting at a theoretical 0,0 and by ending at a theoretical 1,1 (the bottom right corner). LibGPS2 adjusts the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine where the actual x, y points should be (or something like that).
 ## Examples
-This code snippet illustrates the interactions between AddonStub, LibMaps and the resultant LibMaps error messages.
+This code snippet illustrates the interactions between LibMaps, AddonStub, and the resultant LibMaps error messages.
 ```
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Same variables for AddonStub as for LibStub except MINOR must match the AddOnVersion number in the manifest.
@@ -119,4 +119,30 @@ assert( addon, "LibMaps: AddonStub failed to create a control entry!" )
 --[[--------------------------------------------------------------------------------------------------------------------------------
 ... And LibMaps initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
+```
+These code snippets illustrate the interactions between LibMaps, LibGPS2, and the resultant LibMaps error messages.
+```
+--[[--------------------------------------------------------------------------------------------------------------------------------
+Obtain a local link to "LibGPS2" and define a local measurements table for it to use.
+----------------------------------------------------------------------------------------------------------------------------------]]
+local GPS = LibStub:GetLibrary( "LibGPS2", SILENT )
+assert( GPS, "LibMaps: LibStub refused to create a link to LibGPS2!" )
+
+local measurement = {
+	scaleX = 0,
+	scaleY = 0,
+	offsetX = 0,
+	offsetY = 0,
+	mapIndex = 0,
+	zoneIndex = 0,
+}
+```
+```
+-- LibGPS2 cannot perform measurements before a player becomes active
+EVENT_MANAGER:RegisterForEvent( MAJOR, EVENT_PLAYER_ACTIVATED,
+	function( event, initial )
+		EVENT_MANAGER:UnregisterForEvent( MAJOR, EVENT_PLAYER_ACTIVATED )
+	end
+)
+assert( GPS:IsReady(), "LibMaps: LibGPS2 cannot function until a player is active!" )
 ```
