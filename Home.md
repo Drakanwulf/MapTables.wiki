@@ -23,6 +23,10 @@ LibMaps uses three criteria to determine when to create its Maps tables or when 
 3. The value returned from the GetNumMaps() API function must be equal to the numMaps value in the saved variables file; if the values are not equal, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
 
 So, Maps tables are updated only when a saved variables file exists and its GetAPIVersion() and GetNumMaps() values equal the values returned by the current game API functions. Missing tables and/or table entries are created from the latest game values.
+## What It Depends On
+* LibMaps depends on the AddonStub add-on to return a control entry or to create a control entry on LibMaps' behalf.  Because LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute.
+* LibMaps depends on the LibStub(r5 version) standalone, library stub add-on to start up the LibGPS2 add-on for LibMaps to use.
+* LibMaps depends on the LibGPS2 add-on to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the Tamriel map. LibGPS2 determines what the top left x,y location coordinates should be by starting at a theoretical 0,0 and by ending at a theoretical 1,1 (the bottom right corner). LibGPS2 adjusts the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine where the actual x, y points should be (or something like that).
 ## History:
 LibMaps has no ancestors. It is the result of our examining hard coded table data and the cooperation and assistance we received from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their efforts to assist us.
 ## API Functions:
@@ -94,9 +98,6 @@ mapIndex := A positive integer whose value ranges from 1 through the value retur
 nil := There is no Zone Identifier for the mapIndex you used. Check the value for 0,1,24, or > GetNumMaps() API function.
 
 zoneId := The corresponding Zone Identifier for the Map.
-## Dependencies:
-* On the AddonStub add-on to return a control entry or to create a control entry on LibMaps' behalf.  Because LibMaps is a standalone library add-on, it has been coded to not allow older or duplicate versions of itself continue to execute.
-* On the LibGPS2 add-on to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the Tamriel map. LibGPS2 determines what the top left x,y location coordinates should be by starting at a theoretical 0,0 and by ending at a theoretical 1,1 (the bottom right corner). LibGPS2 adjusts the top left location coordinates by using a consistent, mathematically derived, scaling algorithm and LibPing map measurements to determine where the actual x, y points should be (or something like that).
 ## Examples
 This code snippet illustrates the interactions between LibMaps, AddonStub, and the resultant LibMaps error messages.
 ```
