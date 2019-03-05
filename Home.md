@@ -4,27 +4,15 @@ library add-on, it has been designed for use by developers rather than by users.
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
-Because the game does not guarantee that the ordinal table positions of Map table entries accessed by a "Map Index" are static, 
-the Map table entry that a LibMaps Map Index points to in this version may not be the same Map table entry that it pointed to in 
-the previous version or that it will point to in the next version. This is the primary reason why hard coded Maps tables are such 
-a time-consuming pain to maintain. To get around this problem, the game developers designed additional Maps tables whose ordinal 
-table positions are static values and named these indexes "Map Identifiers"; however, identifiers are not the same as, and do not 
-interchange well with, Map Indexes because identifiers differ from indexes in both usage and purpose. Eventually, the game 
-developers provided sufficient information in the game API return values to make implementation of this add-on feasible.
+Because the game does not guarantee that the ordinal table positions of Map table entries accessed by a "Map Index" are static, the Map table entry that a Map Index points to in this version may not be the same Map table entry that it pointed to in the previous version or that it will point to in the next version. This is the primary reason why hard coded Maps tables are such a time-consuming pain to maintain. To get around this problem, the game developers designed additional Maps tables whose ordinal table positions are static and named these indexes "Map Identifiers"; however, Map Identifiers are not the same as, and do not interchange well with, Map Indexes because identifiers differ from indexes in both usage and purpose.
 
-LibMaps uses game API functions to create and maintain sets of Maps information tables; thus, it eliminates the rather tedious and 
-time-consuming manual updates required by hard coded Maps reference tables. LibMaps creates its Maps tables dynamically every time 
-its AddOnVersion number changes, it detects missing LibMaps tables or the game adds new maps, deletes old maps and/or the game 
-changes its APIVersion number; otherwise, every time the game loads it, LibMaps scans and updates Maps table entries and reloads 
-any missing Maps tables it retrieves from its saved variables file.
+Recently, however, the game developers have provided sufficient information via game API return values to make implementation of a LibMaps add-on feasible; thus, LibMaps uses these game API functions to create and maintain sets of Maps reference tables thereby eliminating the rather tedious and time-consuming manual updates required by hard coded Maps reference tables.
 
-LibMaps uses modular .lua modules to build the tables it needs to support its API functions. This design approach allows its 
-support team and other developers to add additional tables and API functions as the game provides the information or as developers 
-request the information.
+LibMaps creates its Maps tables dynamically every time the game changes its APIVersion number, or LibMaps changes its AddOnVersion number, or LibMaps detects missing Maps tables, or the game adds new or deletes old maps; otherwise, every time the game loads it, LibMaps scans and updates Maps table entries and reloads any missing Maps tables it retrieves from its saved variables file.
 
-"Standalone" means that LibMaps should not be embedded. Please load only one instance of LibMaps from the "/Addons" directory and 
-use a "##DependsOn: LibMaps" directive in the manifest file for your add-on to instruct the game to verify that a LibMaps exists 
-and is running before the game loads your add-on.
+LibMaps uses modular .lua modules to build the tables it needs to support its API functions. This design approach allows the support team and other developers to add additional tables and API functions as the game provides the information or as developers request the information.
+
+"Standalone" means that LibMaps should not be embedded. Please load only one instance of LibMaps from the ".../Addons" directory and use a "##DependsOn: LibMaps" directive in the manifest file for your add-on to instruct the game to verify that a LibMaps exists and is running before the game loads your add-on.
 
 Do NOT embed a LibMaps folder within your add-on!
 ## What It Does
