@@ -8,7 +8,7 @@ Because the game does not guarantee that the ordinal table positions of Map tabl
 
 Recently, however, the game developers have provided sufficient information via game API return values to make implementation of a LibMaps add-on feasible; thus, LibMaps uses these game API functions to create and maintain sets of Maps reference tables thereby eliminating the rather tedious and time-consuming manual updates required by hard coded Maps reference tables.
 
-LibMaps creates its Maps tables dynamically every time the game changes its APIVersion number, or LibMaps changes its AddOnVersion number, or LibMaps detects missing Maps tables, or the game adds new or deletes old maps; otherwise, every time the game loads it, LibMaps scans and updates Maps table entries and reloads any missing Maps tables it retrieves from its saved variables file.
+LibMaps creates its Maps tables dynamically every time the game changes its APIVersion number, or LibMaps changes its AddOnVersion number, or LibMaps detects missing or empty Maps tables, or the game adds new or deletes old maps; otherwise, every time the game loads it, LibMaps scans and updates Maps table entries and reloads any missing Maps tables it retrieves from its saved variables file.
 
 LibMaps uses modular .lua modules to build the tables it needs to support its API functions. This design approach allows the support team and other developers to add additional tables and API functions as the game provides the information or as developers request the information.
 
@@ -16,35 +16,20 @@ LibMaps uses modular .lua modules to build the tables it needs to support its AP
 
 Do NOT embed a LibMaps folder within your add-on!
 ## What It Does
-LibMaps uses Map Indexes and Map Identifiers to access its Maps tables just like the game does. In fact, most if not all of the 
-LibMaps index and identifier values have the same values that the game uses. The difference is that LibMaps creates several index 
-to identifier and identifier to index reference and cross-reference tables that are not visible to the add-on developer via the 
-version 100026 game API functions.
-* A Map Index is the ordinal position of an entry in a game Maps table. Index values can change when the game APIVersion changes. 
-Indexes are often used to reference maps when the game needs to place objects, markers, icons, and/or subdivisions (i.e. zones, 
-subzones, etc.) at x,y location coordinates on a specific Map. "mapIndex" is the variable name LibMaps uses most often and the 
-name is often shortened to "inx" or "mdx". 
-* A Map Identifier is the ordinal position of an entry in a game Maps table. Identifier values do not change when the game version 
-changes. Identifiers are often used to reference map content like textures, icons, widgets, or .dds files so the graphics engine 
-can "draw" them on your monitor screen (See [Texture List](https://wiki.esoui.com/Texture_List) in the wiki). "mapId" is the 
-variable name LibMaps uses most often and the name is often shortened to "id" or "mid".
+LibMaps uses Map Indexes and Map Identifiers to access its Maps tables just like the game does. In fact, most if not all of the LibMaps index and identifier values have the same values the game uses. The difference is that LibMaps creates several index to identifier and identifier to index reference and cross-reference tables that are not visible to the add-on developer in the game version 100026 API functions.
+* A Map Index is the ordinal position of an entry in a game Maps table. Index values can change when the game APIVersion changes. Indexes are often used to reference maps when the game needs to place objects, markers, icons, and/or subdivisions (i.e. zones, subzones, etc.) at x,y location coordinates on a specific Map. "mapIndex" is the variable name LibMaps uses most often and the name is often shortened to "inx" or "mdx". 
+* A Map Identifier is the ordinal position of an entry in a game Maps table. Identifier values do not change when the game version changes. Identifiers are often used to reference map content like textures, icons, widgets, or .dds files so the graphics engine can "draw" them on your monitor (See [Texture List](https://wiki.esoui.com/Texture_List) in the wiki). "mapId" is the variable name LibMaps uses most often and the name is often shortened to "id" or "mid".
 
-Although Map Indexes and Map Identifiers may appear to be interchangeable, they are not because their purpose and usage differ and 
-because they reference different tables for different reasons; however, what indexes and identifiers have in common, for example, 
-is where the Map Index (1) for the Tamriel map refers to map data points, the Map Identifer (27) for the Tamriel map refers to the 
-textures, icons, and .dds files for the map. Think of it this way: identifiers reference tables that tell the game "what to draw"; indexes 
-reference tables that tell the game "where to draw".
+Although Map Indexes and Map Identifiers may appear to be interchangeable, they are not because their purpose and usage differ and because they reference different tables for different reasons; however, what indexes and identifiers have in common, for example, is where the Map Index (1) for the Tamriel map refers to map data points, the Map Identifer (27) for the Tamriel map refers to the textures, icons, and .dds files for the Tamriel map. Think of it this way: identifiers reference tables that tell the game "what to draw"; indexes reference tables that tell the game "where to draw".
 
-LibMaps determines when to create its Maps tables or when to update an existing set of tables based on these criteria:
-1. If a saved variables file (.../SavedVariables/LibMaps.lua) exists that contains LibMaps table information for one of the NA, EU, or PTS megaservers, then the tables in that saved variables file will be used unless...
-2. The value returned from the GetAPIVersion() API function is not be equal to the apiVersion value in the saved variables file; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
-3. The value returned from the GetNumMaps() API function is not equal to the numMaps value in the saved variables file; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
-4. The value in the Libmaps.manifest table is greater than the AddOnVersion value in the saved manifest file; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
-5. Any Maps table in the saved variables file is missing or is empty; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
+LibMaps determines when to create its Maps tables or when to update an existing set of tables based on these criteria; if a Saved Variables file (i.e. .../SavedVariables/LibMaps.lua) exists that contains LibMaps table information for this NA, EU, or PTS megaserver, then the tables in that Saved Variables file will be used unless...
+1. The value returned from the GetAPIVersion() API function is not be equal to the apiVersion value in the Saved Variables file; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
+2. The addonVersion value in the Libmaps control entry (See AddonStub) is greater than the addonVersion value in the Saved Variables file; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
+3. The value returned from the GetNumMaps() API function is not equal to the numMaps value in the Saved Variables file; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
+4. Any Maps table in the Saved Variables file is missing or is empty; then, LibMaps will create a new set of Maps tables for every Map index the game returns to it.
 
 LibMaps uses game API functions to automatically create and maintain Maps tables for each and every Map in the game:
-* It creates new or updates existing Maps table entries by iterating through every Map index (e.g. 1 (Tamriel) through the current 
-maximum number of Maps in the game (See the game GetNumMaps() API function).
+* It creates new or updates existing Maps table entries by iterating through every Map index (e.g. 1 (Tamriel) through the current maximum number of Maps in the game (See the game GetNumMaps() API function).
 * It creates new or updates existing LibMaps tables for which the game API functions return information that the LibMaps API 
 functions need.
 * It creates Map Information and Map Location reference tables for every Map.
