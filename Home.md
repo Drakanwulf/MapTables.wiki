@@ -32,24 +32,20 @@ LibMaps uses game API functions to automatically create and maintain Maps tables
 * It creates new or updates existing LibMaps tables for which the game API functions return information that the LibMaps API 
 functions need.
 * It creates Map Information and Map Location reference tables for every Map.
-* It creates Map Index to Map Name and Map Name to Map Index reference tables.
+* It creates Map Name to Map Index reference tables.
 * It creates a Map Index to Zone Identifier cross-reference table.
 * It creates Map Identifier to Map Name and Map Name to Map Identifier reference tables that the game does not provide currently.
-* It creates Map Index to Map Identifier and Map Identifier to Map Index cross-reference tables that the game does not provide 
-currently.
+* It creates Map Index to Map Identifier and Map Identifier to Map Index cross-reference tables that the game does not provide currently.
 ## What It Needs
 * LibMaps needs AddonStub to return a control entry or to create a control entry on LibMaps' behalf.  Because LibMaps is a 
 standalone library add-on, it has been coded to fail all older or duplicate versions of itself so they cannot continue to execute.
 * LibMaps needs LibDebugLogger to log any error messages it generates from its "assert()" and "error()" .lua functions. You can find the log file(s) in your .../SavedVariables/LibDebugLogger.lua/... directory.
 * LibMaps needs LibStub(r5 version) to start up the latest version of the LibGPS2 library add-on.
-* LibMaps needs LibGPS2 to generate and return global x, y location coordinates for the top left corner of each map according to 
-its relative position within (or outside of) the Tamriel map.
+* LibMaps needs LibGPS2 to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the Tamriel map.
 ## History:
-LibMaps has no ancestors. It is the result of our examining hard coded table data and the cooperation and assistance we received 
-from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their 
-efforts to assist us.
+LibMaps has no ancestors. It is the result of our examining hard coded table data and the cooperation and assistance we received from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their efforts to assist us.
 ## API Functions:
-LibMaps does not duplicate any game API functions; please use these game API functions:
+LibMaps does not duplicate any of the game API functions listed:
 * Game API functions that use Map Indexes
     * Line 10260: GetCyrodiilMapIndex()
     * Line 10263: GetImperialCityMapIndex()
@@ -62,7 +58,8 @@ LibMaps does not duplicate any game API functions; please use these game API fun
     * Line 10254: GetCurrentMapId()
     * Line 10251: GetCurrentMapIndex()
     * Line 10312: GetMapName()
-LibMaps uses the "SetMapToMapListIndex(*luaindex* _index_)" game API function to change current game Maps by their Map Indexes.
+
+LibMaps uses the SetMapToMapListIndex(*luaindex* _index_) game API function to change the current game Map.
 
 Be aware that because the game handles the "Tamriel" and "The Aurbis" maps differently than it does other maps, it is possible for LibMaps API functions to return nil or zero (0) values because corresponding Map values do not exist or they default to zero (invalid) values; however, please remember that 0,0 are valid defaults for the x,y location GPS coordinates of the top left corner of any Map. For those reasons, I believe you will find that some Maps cross-reference tables are missing entries for indexes (1) and (24) (i.e. the Maps indexes for the "Tamriel" and "The Aurbis" maps).
 ### Definitions:
