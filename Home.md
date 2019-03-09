@@ -1,6 +1,5 @@
 # LibMaps
-LibMaps is a standalone, library add-on that is used to dynamically create and/or update Maps information tables. Because it is a 
-library add-on, it has been designed for use by developers rather than by users.
+LibMaps is a standalone, library add-on that is used to dynamically create and/or update Maps information tables. Because it is a library add-on, it has been designed for use by developers rather than by users.
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
@@ -41,6 +40,7 @@ currently.
 ## What It Needs
 * LibMaps needs AddonStub to return a control entry or to create a control entry on LibMaps' behalf.  Because LibMaps is a 
 standalone library add-on, it has been coded to fail all older or duplicate versions of itself so they cannot continue to execute.
+* LibMaps needs LibDebugLogger to log any error messages it generates from its "assert()" and "error()" .lua functions. You can find the log file(s) in your .../SavedVariables/LibDebugLogger.lua/... directory.
 * LibMaps needs LibStub(r5 version) to start up the latest version of the LibGPS2 library add-on.
 * LibMaps needs LibGPS2 to generate and return global x, y location coordinates for the top left corner of each map according to 
 its relative position within (or outside of) the Tamriel map.
@@ -49,25 +49,34 @@ LibMaps has no ancestors. It is the result of our examining hard coded table dat
 from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their 
 efforts to assist us.
 ## API Functions:
-Be aware that because the game handles the "Tamriel" and "The Aurbis" maps differently than it does other maps, it is possible for 
-the LibMaps API functions to return nil or zero (0) values because corresponding Map values do not exist or they default to zero 
-(invalid) values; however, please remember that 0,0 are valid defaults for the x,y location coordinates of the top left corner of 
-any Map. For those reasons, I believe you will find that some Maps cross-reference tables are missing entries for indexes (1) and 
-(24) -- the Maps indexes for the "Tamriel" and "The Aurbis" maps. You will, however, find these indexes in the Map Indexes, Map 
-Information, and Map Names tables because these tables do not cross-reference to anything else.
+LibMaps does not duplicate any game API functions; please use these game API functions:
+* Game API functions that use Map Indexes
+    * Line 10260: GetCyrodiilMapIndex()
+    * Line 10263: GetImperialCityMapIndex()
+    * Line 10272: GetMapNameByIndex(*luaindex* _mapIndex_)
+    * Line 10377: GetAutoMapNavigationCommonZoomOutMapIndex()
+* Game API functions that use Map Identifiers
+    * Line 10306: GetMapNumTilesForMapId(*integer* _mapId_)
+    * Line 10309: GetMapTileTextureForMapId(*integer* _mapId_, *luaindex* _tileIndex_)
+* Game API functions for retrieving Map identifiers, indexes, and names from the current Map
+    * Line 10254: GetCurrentMapId()
+    * Line 10251: GetCurrentMapIndex()
+    * Line 10312: GetMapName()
+LibMaps uses the "SetMapToMapListIndex(*luaindex* _index_)" game API function to change current game Maps by their Map Indexes.
+
+Be aware that because the game handles the "Tamriel" and "The Aurbis" maps differently than it does other maps, it is possible for LibMaps API functions to return nil or zero (0) values because corresponding Map values do not exist or they default to zero (invalid) values; however, please remember that 0,0 are valid defaults for the x,y location GPS coordinates of the top left corner of any Map. For those reasons, I believe you will find that some Maps cross-reference tables are missing entries for indexes (1) and (24) (i.e. the Maps indexes for the "Tamriel" and "The Aurbis" maps).
 ### Definitions:
 * MAJOR := Contains "LibMaps", the addonName of this add-on enclosed in quotation marks.
-* MINOR := Contains the AddOnVersion number for this add-on. _Note: This number must exist in the add-on code and it must be the 
-same as the number in the AddOnVersion: directive in the manifest file._
+* MINOR := Contains the AddOnVersion number for this add-on. _Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file._
 ### LibMaps:GetContentType( mapIndex: number )
 #### Description:
-Get the content type for this map
+Get the content type for this map. Content type defines what is in the Map.
 #### Input:
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
 #### Returns:
 nil := No values to return.
 
-contentType := a numerical index into a CONSTANTS table that defines the contents of this Map.
+contentType := an index into a CONSTANTS table of Map Content definitions.
 ### LibMaps:GetCoord( mapIndex: number )
 #### Description:
 Get the global x,y coordinates for this Map
@@ -96,7 +105,7 @@ mapName := A string composed of case sensitive letters, numbers, and apostrophe 
 nil := No values to return.
 
 mapId := A positive number whose values range between 1 and ?. There appears to be no visible maximum value for MapId.
-### LibMaps:GetIndex( mapName: string )
+### LibMaps:GetIndexByName( mapName: string )
 #### Description:
 Get the Map Index for this Map Name
 #### Input:
@@ -116,22 +125,13 @@ nil := No values to return.
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
 ### LibMaps:GetMapType( mapIndex: number )
 #### Description:
-Get the map type for this Map
+Get the map type for this Map. A map type is how you verify that a game table entry is a Map, a Zone, a Subzone, or something else.
 #### Input:
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
 #### Returns:
 nil := No values to return.
 
-mapType := a numerical index into a CONSTANTS table that defines the type of map that this Map is.
-### LibMaps:GetName( mapIndex: number )
-#### Description:
-Get the Map Name of this Map
-#### Input:
-mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-#### Returns:
-nil := No values to return.
-
-mapName := A string composed of case sensitive letters, numbers, and apostrophe characters (').
+mapType := a numerical index into a CONSTANTS table that defines the type of map.
 ### LibMaps:GetNameById( mapId: number )
 #### Description:
 Get the Map Name for this Map Identifier
