@@ -1,18 +1,12 @@
 # MapTables
-MapTables is a standalone support add-on that is used to dynamically create and/or update information, reference, and/or 
-cross-reference tables for each and every one of the Maps in the game world. Because it is a support add-on, it has been designed 
-for use by developers rather than users.
-
-WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
+MapTables is a standalone support add-on that is used to dynamically create and/or update information, reference, and/or cross-reference tables for each and every one of the Maps in the game world. And then to save all that Map information so it does not have to be created again the next time you play ESO.
 ## What It Is
-Because the game does not guarantee that the ordinal table positions of Map table entries accessed by a "Map Index" are static, the 
-Map table entry that a Map Index points to in this version may not be the same Map table entry that it pointed to in the previous 
-version or that it will point to in the next version. This is the primary reason why hard coded Map tables are such a time-
-consuming pain to maintain.
+Unlike the game API functions, which operate on the current Map where the player (your character) is located, the MapTables API functions allow you to retrieve information for any Map, at anytime, regardless of where your character is located. Information can be retrieved either by Map Index or by Map Identifier and MapTables provides the cross-reference tables and API functions to help you switch from Index to Identifier and back again.
 
-To get around this problem, the game developers designed additional Maps tables whose ordinal table positions are static and named 
-these indexes "Map Identifiers"; however, Map Identifiers are not the same as, and do not interchange well with, Map Indexes 
-because identifiers differ from indexes in value, usage and purpose.
+
+Because the game does not guarantee that the ordinal table positions of Map table entries accessed by a "Map Index" are static, the Map table entry that a Map Index points to in this version may not be the same Map table entry that it pointed to in the previous version or that it will point to in the next version. This is the primary reason why hard coded Map tables are such a time-consuming pain to maintain.
+
+To get around this problem, the game developers designed additional Maps tables whose ordinal table positions are static and named these indexes "Map Identifiers"; however, Map Identifiers are not the same as, and do not interchange well with, Map Indexes because identifiers differ from indexes in value, usage and purpose.
 
 Recently, however, the game developers have provided sufficient information via game API return values to make implementation of a MapTables support add-on feasible; thus, MapTables uses these game API functions to create and maintain sets of Maps reference tables thereby eliminating the rather tedious and time-consuming manual updates required by hard coded reference tables.
 
@@ -22,11 +16,10 @@ MapTables creates its reference tables dynamically every time:
 * MapTables detects missing or empty Maps tables
 * the game adds new or deletes old maps
 
-Otherwise, MapTables retrieves the most current reference tables from its saved variables file and then scans and updates these reference table entries for missing tables and/or table entries and automatically reloads those tables and/or entries.
-
 "Standalone" means that MapTables should not be embedded. Please load only one instance of MapTables from your ".../Addons/" directory and append a "##DependsOn: MapTables" directive in your add-on's manifest file to instruct the game to verify that a MapTables process exists and is running before the game loads your add-on.
 
-Do NOT embed a MapTables folder within your add-on!
+WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
+
 ## What It Does
 MapTables uses Map Indexes and Map Identifiers to access its reference tables just like the game does. In fact, most if not all of the MapTables indexes and identifiers use the same values the game does. The difference is that MapTables creates several index to identifier and identifier to index cross-reference tables that are not visible to the add-on developer in the game's version 100026 API functions.
 * A Map Index is the ordinal position of an entry in a Maps reference or cross-reference table. Index values may change whenever the game's APIVersion changes. Indexes are often used to access specific maps when the game needs to place objects, markers, icons, and/or subdivisions (i.e. zones, subzones, etc.) at x,y location coordinates. "mapIndex" is the variable name MapTables uses most often and the name is often shortened to "inx" or "mdx".
@@ -49,8 +42,12 @@ MapTables uses game API functions to automatically create and maintain reference
 * It creates Map Identifier to Map Name and Map Name to Map Identifier reference tables that the game API does not provide currently (as of 100026).
 * It creates Map Index to Map Identifier and Map Identifier to Map Index cross-reference tables that the game does not provide currently (as of 100026).
 ## What It Needs
-* MapTables uses the AddonStub support add-on to return an existing (i.e. duplicate) control entry or to create a control entry on MapTables' behalf.  Because MapTables is a standalone support add-on, its default actions have been coded to fail all older or duplicate versions of itself so these duplicates cannot continue to execute.
-* MapTables needs the LibGPS2 library add-on and its dependent library add-ons (e.g. LibStub, LibMapPing, LibAddOnMenu-2.0, etc.) to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the Tamriel map.
+MapTables uses LibManifest to retrieve
+
+
+MapTables uses LibGPS2 to accumulate and save all the coordinate information for every Map in the game the first time that you load it, or the first time after ZOS changes the game version or adds new Maps, or I enhance or correct the MapTables code, or you delete the .lua file in the game's .../SavedVariables/... directory. All this is done automagically without any prompting from you.
+
+* MapTables needs the LibGPS2 library add-on and its dependent library add-ons (e.g. LibStub, LibMapPing, LibAddOnMenu-2.0, etc.) to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the World Map.
 ## History:
 MapTables has no ancestors. It is the result of our examining hard coded table data and the cooperation and assistance we received from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their efforts to assist us.
 ## API Functions:
