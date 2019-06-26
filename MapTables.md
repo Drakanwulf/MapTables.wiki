@@ -16,7 +16,7 @@ Is the highest level in the hierarchy. MapTables is the support add-on for this 
 
 When the game was first released, there was but one root map and its name was "Tamriel". The Tamriel map was, and remains, mapIndex #1 because it was the first World Map. Now, however, there are four root maps and these four root maps are all located on or within the current World Map that looks like a circular ring and whose name is "The Aurbis" (mapIndex #24). 
 
-"The Aurbis" is the current World Map because its map contains every other Map, Zone, or Point Of Interest (POI) nested within it. If you were to diagram the Map Layer today, it would look like this:
+"The Aurbis" is the current World Map because its map contains every other Map, Zone, or POI nested within it. If you were to diagram the Map Layer today, it would look like this:
 1. "The Aurbis" map (the World Map) which contains:
 2. The four root (parent?) maps: the "Artaeum" map, the "Clockwork City" map, the "Cold Harbour" map, and the "Tamriel" map which contain:
 3. The remaining (child?) Area maps.
