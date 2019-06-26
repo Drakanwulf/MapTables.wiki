@@ -1,5 +1,5 @@
 # MapTables
-MapTables is a standalone support add-on that is used to dynamically create and/or reload information, reference, and/or cross-reference tables for each and every one of the Maps in the game world. MapTables then saves all that Map information so it does not have to be recreated each time you play ESO.
+MapTables is a standalone support add-on that is used to dynamically create and/or reload information, reference, and/or cross-reference tables for each and every one of the Maps in the game world. MapTables then saves all that Map information so MapTables does not have to waste CPU cycles to recreate it each time you play ESO.
 # Overview
 If you do not know how the game maps areas and location points, you may wish to read this section to gain a better understanding of what the game's API mapping functions do and how they interact with mapping support add-ons like LibGPS2, MapTables, ZoneTables, and QuestTables.
 
