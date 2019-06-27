@@ -1,4 +1,4 @@
-# About Mapping
+# Overview
 If you do not know how the game maps areas and location points, you may wish to read this section to gain a better understanding of what the game's API mapping functions do and how they interact with mapping support add-ons like LibGPS2, MapTables, ZoneTables, and QuestTables.
 
 Basically, ZOS has mapped the ESO game world into a layered hierarchy of areas and location points but this hierarchy is also one that has evolved and changed as the game has matured. Subzones, for example, that existed to support Alliance specific areas, locations, and quests, do not exist anymore. Subzones have been replaced in the mapping hierarchy by Parent and Child Zones. The three entity tables in the game's mapping hierarchy are:
