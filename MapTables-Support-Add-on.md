@@ -1,8 +1,7 @@
-# MapTables
+# What It Is
 MapTables is a standalone support add-on that is used to dynamically create and/or reload information, reference, and/or cross-reference tables for each and every one of the Maps in the game world. MapTables then saves all that Map information so MapTables does not have to waste CPU cycles to recreate it each time you play ESO.
-## What It Is
-Unlike the game API functions, which operate on the current Map where the player (your character) is located, the MapTables API functions allow you to retrieve information for any Map, at anytime, regardless of where your character is located. Information can be retrieved either by Map Index or by Map Identifier and MapTables provides the cross-reference tables and API functions to help you switch from Index to Identifier and back again.
 
+Unlike the game API functions, which operate on the current Map where the player (your character) is located, the MapTables API functions allow you to retrieve information for any Map, at anytime, regardless of where your character is located. Information can be retrieved either by Map Index or by Map Identifier and MapTables provides the cross-reference tables and API functions to help you switch from Index to Identifier and back again.
 
 Because the game does not guarantee that the ordinal table positions of Map table entries accessed by a "Map Index" are static, the Map table entry that a Map Index points to in this version may not be the same Map table entry that it pointed to in the previous version or that it will point to in the next version. This is the primary reason why hard coded Map tables are such a time-consuming pain to maintain.
 
@@ -20,7 +19,7 @@ MapTables creates its reference tables dynamically every time:
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 
-## What It Does
+# What It Does
 MapTables uses Map Indexes and Map Identifiers to access its reference tables just like the game does. In fact, most if not all of the MapTables indexes and identifiers use the same values the game does. The difference is that MapTables creates several index to identifier and identifier to index cross-reference tables that are not visible to the add-on developer in the game's version 100026 API functions.
 * A Map Index is the ordinal position of an entry in a Maps reference or cross-reference table. Index values may change whenever the game's APIVersion changes. Indexes are often used to access specific maps when the game needs to place objects, markers, icons, and/or subdivisions (i.e. zones, subzones, etc.) at x,y location coordinates. "mapIndex" is the variable name MapTables uses most often and the name is often shortened to "inx" or "mdx".
 * A Map Identifier is the ordinal position of an entry in a Maps reference or cross-reference table. Identifier values do not change whenever the game's APIVersion changes. Identifiers are often used to access map content like textures, icons, widgets, or .dds files to enable the graphics engine to "draw" them on your monitor (See [Texture List](https://wiki.esoui.com/Texture_List) in the ESOUI wiki). "mapId" is the variable name MapTables uses most often and the name is often shortened to "id" or "mid".
@@ -41,16 +40,19 @@ MapTables uses game API functions to automatically create and maintain reference
 * It creates a Map Index to Zone Identifier cross-reference table.
 * It creates Map Identifier to Map Name and Map Name to Map Identifier reference tables that the game API does not provide currently (as of 100026).
 * It creates Map Index to Map Identifier and Map Identifier to Map Index cross-reference tables that the game does not provide currently (as of 100026).
-## What It Needs
-MapTables uses LibManifest to retrieve
+# What It Uses:
+Please use ESOUI (or Minion) to download and install these library add-ons BEFORE you download and install MapsTables. You should download and install these add-ons into your .../AddOns/... directory FIRST. Then, you should start the game to ensure that these game-level add-ons do not interfere with any embedded add-ons of the same name that may have been packaged into older versions of other add-ons you are using. It has been known to happen and checking the OOD checkbox in the upper right corner of the Add-on Listing window does not always fix these embedding errors. Better to be safe than sorry.
+* LibAddOnMenu-2.0
+* LibGPS2
+* LibManifest
+* LibMapPing
 
+MapTables uses LibManifest to retrieve and save its AddOnVersion: number to determine whether the MapTables code has been changed since the last time its tables were loaded, or not.
 
-MapTables uses LibGPS2 to accumulate and save all the coordinate information for every Map in the game the first time that you load it, or the first time after ZOS changes the game version or adds new Maps, or I enhance or correct the MapTables code, or you delete the .lua file in the game's .../SavedVariables/... directory. All this is done automagically without any prompting from you.
+MapTables uses LibGPS2 and its dependency libraries (e.g. LibMapPing, LibAddOnMenu-2.0, etc.) to generate and return global x, y location coordinates for the top left corner of each map according to its relative position inside of, or outside of, the Tamriel map.
 
-* MapTables needs the LibGPS2 library add-on and its dependent library add-ons (e.g. LibStub, LibMapPing, LibAddOnMenu-2.0, etc.) to generate and return global x, y location coordinates for the top left corner of each map according to its relative position within (or outside of) the World Map.
-## History:
-MapTables has no ancestors. It is the result of our examining hard coded table data and the cooperation and assistance we received from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their efforts to assist us.
-## API Functions:
+MapTables uses the SetMapToMapListIndex(mapIndex) game API function to iterate through the game's list of active Maps to make each iteration the current Map so LibGPS2 can measure it.
+
 MapTables does not duplicate existing game API functions like:
 * Game API functions that use Map Indexes
     * GetCyrodiilMapIndex()
@@ -65,96 +67,96 @@ MapTables does not duplicate existing game API functions like:
     * GetCurrentMapId()
     * GetCurrentMapIndex()
     * GetMapName()
-
-MapTables uses the SetMapToMapListIndex(*luaindex* _index_) game API function to iterate through the game's list of active Maps.
-
-Because the game handles the "Tamriel" and "The Aurbis" maps differently than it does other maps, it is possible for the MapTables API functions to return nil or zero (0) values because the corresponding Map values do not exist or they default to zero (invalid) values; however, please remember that 0,0 are valid defaults for the x,y location GPS coordinates of the top left corner of any Map. For those reasons, I believe you will find that some cross-reference tables are missing entries for indexes (1) and (24) (i.e. the Maps indexes for the "Tamriel" and "The Aurbis" maps).
-### Definitions:
-* MAJOR := Contains "MapTables", the addonName of this add-on enclosed in quotation marks.
-* MINOR := Contains the AddOnVersion number for this add-on. Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file; otherwise, the AddonStub support add-on will fail all attempts to start up a process for the MapTables add-on.
-### MapTables:GetContentType( mapIndex: number )
-#### Description:
+# History:
+MapTables has no ancestors. It is the result of our examining hard coded table data and the cooperation and assistance we received from other add-on authors who support the game. We would like to take this opportunity to thank them for their kindness and their efforts to assist us. Especially "sirinsidiator" and "votan" for tolerating the almost daily barrage of mapping questions that all began with, "How does ... work?", "I don't understand how ... ?", and "What is a ... ?".
+# API Functions:
+Because the game handles the "Tamriel" and "The Aurbis" maps differently than it does other maps, it is possible for the MapTables API functions to return nil or zero (0) values because the corresponding Map values do not exist or they default to invalid values; however, please remember that 0,0 are valid defaults for the local x,y location GPS coordinates of the top left corner of any Map. For those reasons, I believe you will find that some cross-reference tables are missing entries for indexes (1) and (24) (i.e. the mapIndexes for the "Tamriel" and the "The Aurbis" maps).
+## Definitions:
+* ADDON_NAME := Contains "MapTables", the addonName of this add-on enclosed in quotation marks.
+* addon := Contains an empty control table definition for MapTables to initialize
+## MapTables:GetContentType( mapIndex: number )
+### Description:
 Get the content type for this map. Content type defines what is in the Map.
-#### Input:
+### Input:
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-#### Returns:
+### Returns:
 nil := No values to return.
 
 contentType := an index into a CONSTANTS table of Map Content definitions.
-### MapTables:GetCoord( mapIndex: number )
-#### Description:
+## MapTables:GetCoord( mapIndex: number )
+### Description:
 Get the global x,y coordinates for this Map
-#### Input:
+### Input:
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-#### Returns:
+### Returns:
 nil := No values to return.
 
 number, number := The global x,y location coordinates of the top left corner of this Map's position inside (or outside) of the Tamriel map.
-### MapTables:GetIdByIndex( mapIndex: number )
-#### Description:
+## MapTables:GetIdByIndex( mapIndex: number )
+### Description:
 Get the Map Identifier for this Map Index
-#### Input:
+### Input:
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-#### Returns:
+### Returns:
 nil := No values to return.
 
 mapId := A positive number whose values range between 1 and ?. There appears to be no visible maximum value for MapId.
-### MapTables:GetIdByName( mapName: string )
-#### Description:
+## MapTables:GetIdByName( mapName: string )
+### Description:
 Get the Map Identifier for this Map Name
-#### Input:
+### Input:
 mapName := A string composed of case sensitive letters, numbers, and apostrophe characters (').
-#### Returns:
+### Returns:
 nil := No values to return.
 
 mapId := A positive number whose values range between 1 and ?. There appears to be no visible maximum value for MapId.
-### MapTables:GetIndexByName( mapName: string )
-#### Description:
+## MapTables:GetIndexByName( mapName: string )
+### Description:
 Get the Map Index for this Map Name
-#### Input:
+### Input:
 mapName := A string composed of case sensitive letters, numbers, and apostrophe characters (').
-#### Returns:
+### Returns:
 nil := No values to return.
 
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-### MapTables:GetIndexById( mapId: number )
-#### Description:
+## MapTables:GetIndexById( mapId: number )
+### Description:
 Get the Map Index for this Map Identifier
-#### Input:
+### Input:
 mapId := A positive number whose values range between 1 and ?. There appears to be no visible maximum value for MapId.
-#### Returns:
+### Returns:
 nil := No values to return.
 
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-### MapTables:GetMapType( mapIndex: number )
-#### Description:
+## MapTables:GetMapType( mapIndex: number )
+### Description:
 Get the map type for this Map. A map type is how you verify that a game table entry is a Map, a Zone, a Subzone, or something else.
-#### Input:
+### Input:
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-#### Returns:
+### Returns:
 nil := No values to return.
 
 mapType := a numerical index into a CONSTANTS table that defines the type of map.
-### MapTables:GetNameById( mapId: number )
-#### Description:
+## MapTables:GetNameById( mapId: number )
+### Description:
 Get the Map Name for this Map Identifier
-#### Input:
+### Input:
 mapId := A positive number whose values range between 1 and ?. There appears to be no visible maximum value for MapId.
-#### Returns:
+### Returns:
 nil := No values to return.
 
 mapName := A string composed of case sensitive letters, numbers, and apostrophe characters (').
-### MapTables:GetZoneId( mapIndex: number )
-#### Description:
+## MapTables:GetZoneId( mapIndex: number )
+### Description:
 Get the equivalent Zone Identifier for this Map
-#### Input:
+### Input:
 mapIndex := A positive number between 1 and numMaps (the maximum number of Maps in the World)
-#### Returns:
+### Returns:
 nil := No values to return.
 
 zoneId := A positive number whose values range between 1 and ?. There appears to be no visible maximum value for zoneId.
-## Examples
-This code snippet illustrates the interactions between MapTables, AddonStub, and the resultant MapTables error messages.
+# Examples
+This code snippet illustrates the interactions between MapTables, LibManifest, and the resultant MapTables error messages.
 ```
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Same variables for AddonStub as for LibStub except MINOR must match the AddOnVersion number in the manifest.
